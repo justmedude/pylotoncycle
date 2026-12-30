@@ -61,7 +61,9 @@ class TestPylotonCycle(unittest.TestCase):
             },
         }
 
-        result = PylotonCycle.GetUserWorkoutCounts(client, first_party_only=True)
+        result = PylotonCycle.GetUserWorkoutCounts(
+            client, first_party_only=True
+        )
 
         self.assertEqual(result["total_workouts"], 945)
 
@@ -79,7 +81,9 @@ class TestPylotonCycle(unittest.TestCase):
 
         self.assertEqual(seen["userid"], "user-2")
 
-    def test_get_user_workout_counts_returns_empty_dict_when_key_missing(self):
+    def test_get_user_workout_counts_returns_empty_dict_when_key_missing(
+        self,
+    ):
         client = PylotonCycle.__new__(PylotonCycle)
         client.GetUserOverviewById = lambda userid=None, version=None: {}
 
