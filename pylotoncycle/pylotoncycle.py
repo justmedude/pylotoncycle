@@ -310,8 +310,8 @@ class PylotonCycle:
 
             ride_info = resp_workout.get("ride", {})
 
-            if "instructor_id" in ride_info:
-                instructor_id = ride_info["instructor_id"]
+            instructor_id = ride_info.get("instructor_id")
+            if instructor_id:
                 resp_instructor = self.GetInstructorById(instructor_id)
             elif "instructor" in ride_info:
                 resp_instructor = {"name": ride_info["instructor"]["name"]}
