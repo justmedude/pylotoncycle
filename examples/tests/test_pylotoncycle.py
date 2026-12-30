@@ -37,6 +37,24 @@ class TestPylotonCycle(unittest.TestCase):
         self.assertIsNone(result[0]["instructor_name"])
         self.assertEqual(result[0]["performance_graph"], {"x": 1})
 
+    def test_recent_workouts_does_not_fetch_empty_instructor_id(self):
+        client = PylotonCycle.__new__(PylotonCycle)
+        client.GetWorkoutMetricsById = lambda workout_id: {"x": 1}
+        client.GetWorkoutById = lambda workout_id: {
+            "ride": {"title": "Just Ride", "instructor_id": None},
+        }
+        client.GetInstructorById = lambda instructor_id: (
+            _ for _ in ()
+        ).throw(
+            AssertionError("should not fetch an instructor for an empty id")
+        )
+        client.GetWorkoutList = lambda num_workouts=None: [{"id": "w1"}]
+
+        result = PylotonCycle.GetRecentWorkouts(client, num_workouts=1)
+
+        self.assertIsNone(result[0]["instructor_name"])
+        self.assertEqual(result[0]["performance_graph"], {"x": 1})
+
     def test_get_user_workout_counts_returns_all_by_default(self):
         client = PylotonCycle.__new__(PylotonCycle)
         client.GetUserOverviewById = lambda userid=None, version=None: {
